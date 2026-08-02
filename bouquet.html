@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>A Bouquet For You 🌷</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Georgia, "Times New Roman", serif;
+
+        background:
+            linear-gradient(
+                180deg,
+                #fff7f8 0%,
+                #fff1f4 45%,
+                #fff8f7 100%
+            );
+
+        color: #4d3040;
+        overflow-x: hidden;
+    }
+
+    /* =====================================================
+       PAGE
+    ===================================================== */
+
+    .page {
+        min-height: 100vh;
+        position: relative;
+    }
+
+    /* =====================================================
+       FLOATING HEARTS
+    ===================================================== */
+
+    .background-heart {
+        position: fixed;
+        font-size: 28px;
+        opacity: 0.12;
+        pointer-events: none;
+        z-index: 0;
+
+        animation:
+            floatHeart 8s ease-in-out infinite;
+    }
+
+    .heart1 {
+        left: 7%;
+        top: 18%;
+    }
+
+    .heart2 {
+        right: 8%;
+        top: 38%;
+        animation-delay: 2s;
+    }
+
+    .heart3 {
+        left: 14%;
+        top: 72%;
+        animation-delay: 4s;
+    }
+
+    .heart4 {
+        right: 15%;
+        top: 80%;
+        animation-delay: 1s;
+    }
+
+    @keyframes floatHeart {
+
+        0%,
+        100% {
+            transform:
+                translateY(0)
+                rotate(-5deg);
+        }
+
+        50% {
+            transform:
+                translateY(-15px)
+                rotate(5deg);
+        }
+    }
+
+    /* =====================================================
+       BOUQUET SECTION
+    ===================================================== */
+
+    .bouquet-section {
+        min-height: 125vh;
+        padding-top: 70px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        position: relative;
+        z-index: 2;
+    }
+
+    .eyebrow {
+        font-size: 14px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #b87991;
+        margin-bottom: 12px;
+    }
+
+    .title {
+        font-size:
+            clamp(38px, 6vw, 65px);
+
+        color: #6d4053;
+        text-align: center;
+        font-weight: normal;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+        color: #956a7b;
+        font-style: italic;
+        text-align: center;
+
+        max-width: 600px;
+        padding: 0 20px;
+    }
+
+    .scroll-text {
+        margin-top: 5px;
+        font-size: 15px;
+        color: #b27c91;
+
+        animation:
+            scrollBounce 2s infinite;
+    }
+
+    @keyframes scrollBounce {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(7px);
+        }
+    }
+
+    /* =====================================================
+       BOUQUET IMAGE
+    ===================================================== */
+
+    .bouquet {
+        width: min(700px, 92vw);
+
+        margin: 35px auto 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+
+        background:
+            linear-gradient(
+                180deg,
+                #fff7f8 0%,
+                #fff1f4 45%,
+                #fff8f7 100%
+            );
+
+        overflow: hidden;
+    }
+
+    .bouquet-image {
+        width: 100%;
+        max-width: 650px;
+        height: auto;
+
+        display: block;
+        object-fit: contain;
+
+        mix-blend-mode: multiply;
+
+        filter:
+            drop-shadow(
+                0 18px 25px
+                rgba(80, 40, 60, 0.16)
+            );
+
+        animation:
+            bouquetImageFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes bouquetImageFloat {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+
+    /* =====================================================
+       GIFT AREA
+    ===================================================== */
+
+    .gift-area {
+        min-height: 90vh;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        padding: 80px 20px;
+
+        position: relative;
+        z-index: 2;
+    }
+
+    .gift-intro {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .gift-intro h2 {
+        font-size: 34px;
+        font-weight: normal;
+        color: #6d4053;
+        margin-bottom: 12px;
+    }
+
+    .gift-intro p {
+        color: #936a79;
+        font-size: 17px;
+        font-style: italic;
+
+        max-width: 500px;
+        line-height: 1.7;
+    }
+
+    /* =====================================================
+       GIFT BUTTON
+    ===================================================== */
+
+    .gift-button {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+
+        transition:
+            transform .3s ease;
+    }
+
+    .gift-button:hover {
+        transform:
+            translateY(-8px)
+            scale(1.04);
+    }
+
+    .gift-box {
+        position: relative;
+
+        width: 190px;
+        height: 165px;
+
+        margin: auto;
+    }
+
+    .gift-body {
+        position: absolute;
+
+        left: 10px;
+        bottom: 0;
+
+        width: 170px;
+        height: 125px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #e99aae,
+                #c96f88
+            );
+
+        border-radius: 5px;
+
+        box-shadow:
+            0 18px 35px
+            rgba(120, 65, 85, .20);
+    }
+
+    .gift-body::after {
+        content: "";
+
+        position: absolute;
+
+        left: 50%;
+
+        transform:
+            translateX(-50%);
+
+        width: 25px;
+        height: 100%;
+
+        background: #f6d49c;
+    }
+
+    .gift-lid {
+        position: absolute;
+
+        left: 0;
+        top: 27px;
+
+        width: 190px;
+        height: 35px;
+
+        border-radius: 6px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #efadbb,
+                #d67d94
+            );
+
+        z-index: 3;
+
+        box-shadow:
+            0 7px 12px
+            rgba(120, 65, 85, .18);
+    }
+
+    .gift-lid::after {
+        content: "";
+
+        position: absolute;
+
+        left: 50%;
+
+        transform:
+            translateX(-50%);
+
+        width: 25px;
+        height: 35px;
+
+        background: #f6d49c;
+    }
+
+    /* =====================================================
+       BOW
+    ===================================================== */
+
+    .bow {
+        position: absolute;
+
+        top: 0;
+        left: 50%;
+
+        transform:
+            translateX(-50%);
+
+        width: 70px;
+        height: 50px;
+
+        z-index: 5;
+    }
+
+    .bow::before,
+    .bow::after {
+        content: "";
+
+        position: absolute;
+
+        width: 38px;
+        height: 38px;
+
+        background: #f6d49c;
+
+        border-radius:
+            50% 50% 10% 50%;
+
+        top: 5px;
+    }
+
+    .bow::before {
+        right: 33px;
+
+        transform:
+            rotate(25deg);
+    }
+
+    .bow::after {
+        left: 33px;
+
+        transform:
+            scaleX(-1)
+            rotate(25deg);
+    }
+
+    .bow-center {
+        position: absolute;
+
+        width: 22px;
+        height: 22px;
+
+        background: #e8bd78;
+
+        border-radius: 50%;
+
+        left: 50%;
+        top: 17px;
+
+        transform:
+            translateX(-50%);
+
+        z-index: 6;
+    }
+
+    .open-text {
+        display: block;
+
+        margin-top: 20px;
+
+        color: #9c536b;
+
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    /* =====================================================
+       ENDING
+    ===================================================== */
+
+    .ending {
+        min-height: 55vh;
+
+        display: flex;
+        flex-direction: column;
+
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+
+        padding: 60px 20px;
+
+        position: relative;
+        z-index: 2;
+    }
+
+    .ending h2 {
+        font-size:
+            clamp(34px, 5vw, 52px);
+
+        font-weight: normal;
+        color: #704354;
+
+        margin-bottom: 15px;
+    }
+
+    .ending h3 {
+        font-size: 25px;
+
+        font-weight: normal;
+        color: #a45e76;
+
+        margin-bottom: 25px;
+    }
+
+    .ending p {
+        font-size: 18px;
+
+        color: #8d6875;
+        font-style: italic;
+    }
+
+    /* =====================================================
+       MUSIC CONTROL
+    ===================================================== */
+
+    .music-control {
+        position: fixed;
+
+        right: 22px;
+        bottom: 22px;
+
+        width: 54px;
+        height: 54px;
+
+        border: 1px solid rgba(150, 90, 110, .25);
+
+        border-radius: 50%;
+
+        background:
+            rgba(255, 247, 249, .94);
+
+        color: #8f5369;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 23px;
+
+        cursor: pointer;
+
+        z-index: 2000;
+
+        box-shadow:
+            0 8px 25px
+            rgba(80, 40, 60, .18);
+
+        backdrop-filter:
+            blur(8px);
+
+        transition:
+            transform .25s ease,
+            background .25s ease,
+            box-shadow .25s ease;
+    }
+
+    .music-control:hover {
+        transform:
+            scale(1.08);
+
+        background: #fff0f4;
+
+        box-shadow:
+            0 10px 30px
+            rgba(80, 40, 60, .24);
+    }
+
+    .music-control:active {
+        transform:
+            scale(.95);
+    }
+
+    .music-control.playing {
+        animation:
+            musicPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+
+        0%,
+        100% {
+            box-shadow:
+                0 8px 25px
+                rgba(80, 40, 60, .18);
+        }
+
+        50% {
+            box-shadow:
+                0 8px 30px
+                rgba(180, 100, 130, .38);
+        }
+    }
+
+    /* =====================================================
+       POPUP OVERLAY
+    ===================================================== */
+
+    .popup-overlay {
+        position: fixed;
+
+        inset: 0;
+
+        background:
+            rgba(50, 25, 40, .48);
+
+        backdrop-filter:
+            blur(6px);
+
+        display: none;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 20px;
+
+        z-index: 1000;
+    }
+
+    .popup-overlay.active {
+        display: flex;
+    }
+
+    /* =====================================================
+       POPUP
+    ===================================================== */
+
+    .popup {
+        position: relative;
+
+        width: min(850px, 95vw);
+
+        max-height: 88vh;
+
+        overflow-y: auto;
+
+        background: #fffafb;
+
+        border-radius: 22px;
+
+        padding: 38px;
+
+        box-shadow:
+            0 25px 80px
+            rgba(45, 20, 35, .35);
+
+        animation:
+            popupOpen .35s ease;
+    }
+
+    @keyframes popupOpen {
+
+        from {
+            opacity: 0;
+
+            transform:
+                translateY(25px)
+                scale(.96);
+        }
+
+        to {
+            opacity: 1;
+
+            transform:
+                translateY(0)
+                scale(1);
+        }
+    }
+
+    /* =====================================================
+       CLOSE BUTTON
+    ===================================================== */
+
+    .popup-close {
+        position: absolute;
+
+        right: 18px;
+        top: 14px;
+
+        width: 38px;
+        height: 38px;
+
+        border: none;
+        border-radius: 50%;
+
+        background: #f5e0e6;
+        color: #855166;
+
+        font-size: 24px;
+
+        cursor: pointer;
+
+        z-index: 10;
+
+        transition: .2s;
+    }
+
+    .popup-close:hover {
+        background: #ecc7d2;
+
+        transform:
+            rotate(90deg);
+    }
+
+    /* =====================================================
+       MENU
+    ===================================================== */
+
+    .menu-screen {
+        text-align: center;
+    }
+
+    .menu-screen h2 {
+        font-size: 32px;
+
+        font-weight: normal;
+
+        color: #704354;
+
+        margin-bottom: 10px;
+    }
+
+    .menu-screen > p {
+        color: #987180;
+
+        margin-bottom: 28px;
+
+        font-style: italic;
+    }
+
+    .menu-options {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 15px;
+
+        max-width: 600px;
+
+        margin: auto;
+    }
+
+    .menu-option {
+        border:
+            1px solid #ead0d8;
+
+        background: #fff7f9;
+
+        border-radius: 15px;
+
+        padding: 20px 15px;
+
+        cursor: pointer;
+
+        color: #704354;
+
+        font-family: inherit;
+
+        font-size: 16px;
+
+        transition: all .25s ease;
+    }
+
+    .menu-option:hover {
+        background: #fbe8ee;
+
+        transform:
+            translateY(-3px);
+
+        box-shadow:
+            0 8px 20px
+            rgba(120, 70, 90, .10);
+    }
+
+    .menu-option span {
+        display: block;
+
+        font-size: 32px;
+
+        margin-bottom: 8px;
+    }
+
+    /* =====================================================
+       DETAIL SCREENS
+    ===================================================== */
+
+    .detail-screen {
+        display: none;
+    }
+
+    .detail-screen.active {
+        display: block;
+    }
+
+    .detail-title {
+        text-align: center;
+
+        font-size: 32px;
+
+        font-weight: normal;
+
+        color: #704354;
+
+        margin-bottom: 25px;
+    }
+
+    .back-button {
+        display: block;
+
+        margin: 30px auto 0;
+
+        border: none;
+
+        background: #f3dce3;
+
+        color: #78485b;
+
+        padding: 11px 23px;
+
+        border-radius: 25px;
+
+        cursor: pointer;
+
+        font-family: inherit;
+
+        font-size: 15px;
+
+        transition: .25s;
+    }
+
+    .back-button:hover {
+        background: #eac8d3;
+
+        transform:
+            translateX(-3px);
+    }
+
+    /* =====================================================
+       LETTER
+    ===================================================== */
+
+    .letter {
+        max-width: 650px;
+
+        margin: auto;
+
+        padding: 38px;
+
+        background: #fffdf8;
+
+        border:
+            1px solid #eadccf;
+
+        box-shadow:
+            0 8px 25px
+            rgba(100, 70, 50, .08);
+
+        font-family: Georgia, serif;
+
+        line-height: 1.9;
+
+        color: #66504d;
+
+        border-radius: 5px;
+    }
+
+    .letter p {
+        margin-bottom: 18px;
+    }
+
+    .letter .signature {
+        text-align: right;
+
+        margin-top: 30px;
+
+        font-style: italic;
+
+        color: #9c6275;
+    }
+
+    /* =====================================================
+       MEMORIES
+    ===================================================== */
+
+    .memories-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 20px;
+    }
+
+    .memory {
+        background: white;
+
+        padding: 10px;
+
+        border-radius: 8px;
+
+        box-shadow:
+            0 8px 25px
+            rgba(80, 40, 60, .12);
+
+        transform:
+            rotate(-1deg);
+    }
+
+    .memory:nth-child(2) {
+        transform:
+            rotate(1deg);
+    }
+
+    .memory:nth-child(3) {
+        transform:
+            rotate(-.5deg);
+    }
+
+    .memory img {
+        width: 100%;
+
+        aspect-ratio: 1 / 1;
+
+        object-fit: cover;
+
+        display: block;
+
+        border-radius: 3px;
+    }
+
+    .memory-caption {
+        text-align: center;
+
+        padding: 13px 5px 8px;
+
+        font-size: 14px;
+
+        color: #765565;
+
+        font-style: italic;
+    }
+
+    /* =====================================================
+       COUPON
+    ===================================================== */
+
+    .coupon {
+        max-width: 600px;
+
+        margin: auto;
+
+        padding: 45px 30px;
+
+        border:
+            2px dashed #d79aad;
+
+        border-radius: 18px;
+
+        background: #fff6f8;
+
+        text-align: center;
+    }
+
+    .coupon-icon {
+        font-size: 55px;
+
+        margin-bottom: 15px;
+    }
+
+    .coupon h3 {
+        color: #704354;
+
+        font-size: 28px;
+
+        font-weight: normal;
+
+        margin-bottom: 15px;
+    }
+
+    .coupon p {
+        color: #8d6875;
+
+        line-height: 1.7;
+    }
+
+    .coupon-valid {
+        margin-top: 25px;
+
+        color: #b16d82;
+
+        font-size: 13px;
+
+        letter-spacing: 2px;
+    }
+
+    /* =====================================================
+       NEWSPAPER
+    ===================================================== */
+
+    .newspaper {
+        background: #f5eedc;
+
+        border:
+            1px solid #c9bfa8;
+
+        padding: 25px;
+
+        color: #27231f;
+
+        font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+        box-shadow:
+            0 8px 25px
+            rgba(50, 40, 25, .16);
+    }
+
+    .newspaper-name {
+        text-align: center;
+
+        font-size: 42px;
+
+        font-weight: bold;
+
+        letter-spacing: -2px;
+
+        border-bottom:
+            4px double #27231f;
+
+        padding-bottom: 10px;
+    }
+
+    .newspaper-date {
+        display: flex;
+
+        justify-content: space-between;
+
+        border-bottom:
+            1px solid #555;
+
+        padding: 7px 0;
+
+        font-size: 12px;
+
+        text-transform: uppercase;
+    }
+
+    .news-headline {
+        font-size:
+            clamp(30px, 5vw, 48px);
+
+        line-height: 1;
+
+        text-align: center;
+
+        text-transform: uppercase;
+
+        margin: 25px 0 10px;
+
+        font-weight: bold;
+    }
+
+    .news-subheadline {
+        text-align: center;
+
+        font-size: 17px;
+
+        font-style: italic;
+
+        border-bottom:
+            1px solid #777;
+
+        padding-bottom: 18px;
+
+        margin-bottom: 20px;
+    }
+
+    .news-image {
+        width: 100%;
+
+        display: block;
+
+        max-height: 620px;
+
+        object-fit: contain;
+
+        background: #ddd8c8;
+
+        margin: 15px auto;
+    }
+
+    .news-text {
+        columns: 2;
+
+        column-gap: 30px;
+
+        font-size: 15px;
+
+        line-height: 1.65;
+
+        text-align: justify;
+    }
+
+    .news-dropcap::first-letter {
+        font-size: 48px;
+
+        float: left;
+
+        line-height: .8;
+
+        padding-right: 5px;
+
+        font-weight: bold;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 700px) {
+
+        .bouquet-section {
+            min-height: 115vh;
+            padding-top: 50px;
+        }
+
+        .bouquet {
+            width: 94vw;
+            margin-top: 25px;
+        }
+
+        .bouquet-image {
+            max-width: 100%;
+        }
+
+        .menu-options {
+            grid-template-columns: 1fr;
+        }
+
+        .memories-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .popup {
+            padding: 28px 18px;
+            max-height: 92vh;
+        }
+
+        .letter {
+            padding: 25px;
+        }
+
+        .newspaper {
+            padding: 15px;
+        }
+
+        .newspaper-name {
+            font-size: 31px;
+        }
+
+        .news-text {
+            columns: 1;
+        }
+
+        .music-control {
+            width: 50px;
+            height: 50px;
+
+            right: 16px;
+            bottom: 16px;
+
+            font-size: 21px;
+        }
+    }
+
+    @media (max-width: 430px) {
+
+        .title {
+            font-size: 38px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+        }
+
+        .gift-area {
+            padding-top: 40px;
+        }
+
+        .popup {
+            border-radius: 15px;
+        }
+
+        .news-headline {
+            font-size: 28px;
+        }
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     FLOATING BACKGROUND HEARTS
+===================================================== -->
+
+<div class="background-heart heart1">♡</div>
+<div class="background-heart heart2">♡</div>
+<div class="background-heart heart3">♡</div>
+<div class="background-heart heart4">♡</div>
+
+
+<main class="page">
+
+    <!-- =================================================
+         BOUQUET
+    ================================================== -->
+
+    <section
+        class="bouquet-section"
+        id="bouquetSection">
+
+        <div class="eyebrow">
+            First Things First
+        </div>
+
+        <h1 class="title">
+            A Bouquet For You 🌷
+        </h1>
+
+        <p class="subtitle">
+            Because flowers felt like the right way to begin.
+        </p>
+
+        <div class="scroll-text">
+            ↓ Keep scrolling ↓
+        </div>
+
+        <div class="bouquet">
+
+            <img
+                src="image5.png"
+                alt="A beautiful bouquet"
+                class="bouquet-image">
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         GIFT
+    ================================================== -->
+
+    <section
+        class="gift-area"
+        id="giftArea">
+
+        <div class="gift-intro">
+
+            <h2>
+                And Then...
+            </h2>
+
+            <p>
+                I left you a little box.
+                There's a few little things hiding inside.
+            </p>
+
+        </div>
+
+
+        <button
+            class="gift-button"
+            id="giftButton"
+            aria-label="Open gift">
+
+            <div class="gift-box">
+
+                <div class="bow">
+
+                    <div class="bow-center"></div>
+
+                </div>
+
+                <div class="gift-lid"></div>
+
+                <div class="gift-body"></div>
+
+            </div>
+
+            <span class="open-text">
+                ✨ Click to Open ✨
+            </span>
+
+        </button>
+
+    </section>
+
+
+    <!-- =================================================
+         ENDING
+    ================================================== -->
+
+    <section class="ending">
+
+        <h2>
+            And that's everything...
+        </h2>
+
+        <h3>
+            Except one last thing.
+        </h3>
+
+        <p>
+            I hope this made you smile. ❤️
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     MUSIC CONTROL BUTTON
+====================================================== -->
+
+<button
+    class="music-control"
+    id="musicControl"
+    aria-label="Play music"
+    title="Play / Pause Music">
+
+    🎵
+
+</button>
+
+
+<!-- =====================================================
+     POPUP
+====================================================== -->
+
+<div
+    class="popup-overlay"
+    id="popupOverlay">
+
+    <div class="popup">
+
+
+        <button
+            class="popup-close"
+            id="popupClose"
+            aria-label="Close">
+
+            ×
+
+        </button>
+
+
+        <!-- =================================================
+             MENU
+        ================================================== -->
+
+        <div
+            class="menu-screen"
+            id="menuScreen">
+
+            <h2>
+                A Little Few Things ❤️
+            </h2>
+
+            <p>
+                I left a few things here for you.
+            </p>
+
+
+            <div class="menu-options">
+
+
+                <button
+                    class="menu-option"
+                    data-screen="noteScreen">
+
+                    <span>💌</span>
+                    Note
+
+                </button>
+
+
+                <button
+                    class="menu-option"
+                    data-screen="memoriesScreen">
+
+                    <span>📸</span>
+                    Memories
+
+                </button>
+
+
+                <button
+                    class="menu-option"
+                    data-screen="couponScreen">
+
+                    <span>🎟️</span>
+                    Coupon
+
+                </button>
+
+
+                <button
+                    class="menu-option"
+                    data-screen="newsScreen">
+
+                    <span>📰</span>
+                    News
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             NOTE
+        ================================================== -->
+
+        <div
+            class="detail-screen"
+            id="noteScreen">
+
+            <h2 class="detail-title">
+                A Little Note 💌
+            </h2>
+
+
+            <div class="letter">
+
+                <p>
+                    Hey you,
+                </p>
+
+                <p>
+                    I didn't really know how to put everything
+                    I wanted to say into one simple thing,
+                    so I thought I'd leave you a little collection
+                    of things instead.
+                </p>
+
+                <p>
+                    Maybe this little website is a little silly,
+                    maybe it's a little cheesy...
+                    but I hope it made you smile at least once.
+                </p>
+
+                <p>
+                    Some things don't need a huge reason.
+                    Sometimes you just want to make someone
+                    feel a little special.
+                </p>
+
+                <p>
+                    So here's something small,
+                    made especially for you. ❤️
+                </p>
+
+                <p class="signature">
+                    With a little thought,<br>
+                    from me.
+                </p>
+
+            </div>
+
+
+            <button
+                class="back-button"
+                data-back>
+
+                ← Back
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             MEMORIES
+        ================================================== -->
+
+        <div
+            class="detail-screen"
+            id="memoriesScreen">
+
+            <h2 class="detail-title">
+                A Few Memories 📸
+            </h2>
+
+
+            <div class="memories-grid">
+
+
+                <div class="memory">
+
+                    <img
+                        src="image1.jpeg"
+                        alt="Memory 1">
+
+                    <div class="memory-caption">
+                        A little moment worth remembering. ❤️
+                    </div>
+
+                </div>
+
+
+                <div class="memory">
+
+                    <img
+                        src="image2.jpeg"
+                        alt="Memory 2">
+
+                    <div class="memory-caption">
+                        One of those moments that stays.
+                    </div>
+
+                </div>
+
+
+                <div class="memory">
+
+                    <img
+                        src="image3.jpeg"
+                        alt="Memory 3">
+
+                    <div class="memory-caption">
+                        And another little memory. 🌷
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="back-button"
+                data-back>
+
+                ← Back
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             COUPON
+        ================================================== -->
+
+        <div
+            class="detail-screen"
+            id="couponScreen">
+
+            <h2 class="detail-title">
+                A Little Something 🎟️
+            </h2>
+
+
+            <div class="coupon">
+
+                <div class="coupon-icon">
+                    🎟️
+                </div>
+
+                <h3>
+                    ONE FREE PERSONAL POEM 
+                </h3>
+
+                <p>
+                    This coupon is redeemable anytime you need 
+		    a custom poem written just for you. ❤️
+                </p>
+
+                <div class="coupon-valid">
+                    VALID FOREVER
+                </div>
+
+            </div>
+
+
+            <button
+                class="back-button"
+                data-back>
+
+                ← Back
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             NEWSPAPER
+        ================================================== -->
+
+        <div
+            class="detail-screen"
+            id="newsScreen">
+
+            <div class="newspaper">
+
+
+                <div class="newspaper-name">
+                    THE LITTLE DAILY
+                </div>
+
+
+                <div class="newspaper-date">
+
+                    <span>
+                        SPECIAL EDITION
+                    </span>
+
+                    <span>
+                        ONE VERY IMPORTANT DAY
+                    </span>
+
+                    <span>
+                        PRICE: ONE SMILE
+                    </span>
+
+                </div>
+
+
+                <h1 class="news-headline">
+
+                    SOMEONE SPECIAL
+                    DESERVES A LITTLE SOMETHING
+
+                </h1>
+
+
+                <div class="news-subheadline">
+
+                    A completely serious newspaper report
+                    about an entirely unserious amount of affection.
+
+                </div>
+
+
+                <img
+                    src="image4.jpeg"
+                    alt="Special newspaper image"
+                    class="news-image">
+
+
+                <div class="news-text">
+
+
+                    <p class="news-dropcap">
+
+                        In a development that has reportedly
+                        surprised absolutely no one,
+                        one particular person has once again
+                        managed to become the reason for
+                        someone else's smile.
+
+                    </p>
+
+
+                    <p>
+
+                        Sources close to the situation say
+                        that a small surprise was carefully
+                        prepared, complete with flowers,
+                        memories, a note, and a few other
+                        little things.
+
+                    </p>
+
+
+                    <p>
+
+                        Experts have confirmed that the
+                        situation is extremely wholesome
+                        and that there is currently no known
+                        cure for smiling at this page.
+
+                    </p>
+
+
+                    <p>
+
+                        Witnesses also report that the person
+                        responsible for this little surprise
+                        spent considerably more time than
+                        necessary making everything just right.
+
+                    </p>
+
+
+                    <p>
+
+                        Further investigations remain ongoing,
+                        although early evidence strongly
+                        suggests that the recipient is
+                        rather wonderful.
+
+                    </p>
+
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="back-button"
+                data-back>
+
+                ← Back
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     BACKGROUND MUSIC
+====================================================== -->
+
+<audio
+    id="backgroundMusic"
+    loop
+    preload="auto">
+
+    <source
+        src="music.mp3"
+        type="audio/wav">
+
+    Your browser does not support audio playback.
+
+</audio>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+    /* =================================================
+       ELEMENTS
+    ================================================= */
+
+    const giftButton =
+        document.getElementById(
+            "giftButton"
+        );
+
+    const popupOverlay =
+        document.getElementById(
+            "popupOverlay"
+        );
+
+    const popupClose =
+        document.getElementById(
+            "popupClose"
+        );
+
+    const menuScreen =
+        document.getElementById(
+            "menuScreen"
+        );
+
+    const detailScreens =
+        document.querySelectorAll(
+            ".detail-screen"
+        );
+
+    const menuButtons =
+        document.querySelectorAll(
+            ".menu-option"
+        );
+
+    const backButtons =
+        document.querySelectorAll(
+            "[data-back]"
+        );
+
+    const music =
+        document.getElementById(
+            "backgroundMusic"
+        );
+
+    const musicControl =
+        document.getElementById(
+            "musicControl"
+        );
+
+
+    let savedScrollPosition = 0;
+
+
+    /* =================================================
+       MUSIC
+    ================================================= */
+
+    /*
+     * Full volume.
+     * 1.0 = 100%
+     */
+
+    music.volume = 1.0;
+
+
+    /*
+     * Update the music button.
+     */
+
+    function updateMusicButton() {
+
+        if (!music.paused) {
+
+            musicControl.innerHTML = "🎵";
+
+            musicControl.classList.add(
+                "playing"
+            );
+
+            musicControl.setAttribute(
+                "aria-label",
+                "Pause music"
+            );
+
+            musicControl.setAttribute(
+                "title",
+                "Pause Music"
+            );
+
+        } else {
+
+            musicControl.innerHTML = "🔇";
+
+            musicControl.classList.remove(
+                "playing"
+            );
+
+            musicControl.setAttribute(
+                "aria-label",
+                "Play music"
+            );
+
+            musicControl.setAttribute(
+                "title",
+                "Play Music"
+            );
+
+        }
+
+    }
+
+
+    /*
+     * Start music.
+     */
+
+    function startMusic() {
+
+        music.volume = 1.0;
+
+        const playPromise =
+            music.play();
+
+        if (
+            playPromise !== undefined
+        ) {
+
+            playPromise
+                .then(function () {
+
+                    updateMusicButton();
+
+                })
+                .catch(function () {
+
+                    /*
+                     * Autoplay was blocked.
+                     * The first user interaction
+                     * will try again.
+                     */
+
+                    updateMusicButton();
+
+                });
+
+        }
+
+    }
+
+
+    /* =================================================
+       AUTOMATIC MUSIC ON PAGE LOAD
+    ================================================= */
+
+    window.addEventListener(
+        "load",
+        function () {
+
+            startMusic();
+
+        }
+    );
+
+
+    /* =================================================
+       FALLBACK FOR BROWSER AUTOPLAY BLOCK
+    ================================================= */
+
+    function startMusicAfterInteraction() {
+
+        if (music.paused) {
+
+            startMusic();
+
+        }
+
+        document.removeEventListener(
+            "click",
+            startMusicAfterInteraction
+        );
+
+        document.removeEventListener(
+            "touchstart",
+            startMusicAfterInteraction
+        );
+
+        document.removeEventListener(
+            "keydown",
+            startMusicAfterInteraction
+        );
+
+    }
+
+
+    document.addEventListener(
+        "click",
+        startMusicAfterInteraction
+    );
+
+    document.addEventListener(
+        "touchstart",
+        startMusicAfterInteraction
+    );
+
+    document.addEventListener(
+        "keydown",
+        startMusicAfterInteraction
+    );
+
+
+    /* =================================================
+       MUSIC CONTROL BUTTON
+    ================================================= */
+
+    musicControl.addEventListener(
+        "click",
+        function (event) {
+
+            /*
+             * Prevent this click from being
+             * treated as the autoplay fallback.
+             */
+
+            event.stopPropagation();
+
+
+            if (music.paused) {
+
+                music.volume = 1.0;
+
+                const playPromise =
+                    music.play();
+
+                if (
+                    playPromise !== undefined
+                ) {
+
+                    playPromise
+                        .then(function () {
+
+                            updateMusicButton();
+
+                        })
+                        .catch(function () {
+
+                            updateMusicButton();
+
+                        });
+
+                }
+
+            } else {
+
+                music.pause();
+
+                updateMusicButton();
+
+            }
+
+        }
+    );
+
+
+    /*
+     * Keep button state synchronized.
+     */
+
+    music.addEventListener(
+        "play",
+        updateMusicButton
+    );
+
+    music.addEventListener(
+        "pause",
+        updateMusicButton
+    );
+
+
+    /* =================================================
+       OPEN GIFT
+    ================================================= */
+
+    giftButton.addEventListener(
+        "click",
+        function () {
+
+            savedScrollPosition =
+                window.scrollY;
+
+
+            /*
+             * Music is NOT started here.
+             * It was already started when
+             * the page opened.
+             */
+
+            popupOverlay.classList.add(
+                "active"
+            );
+
+
+            document.body.style.overflow =
+                "hidden";
+
+
+            showMenu();
+
+        }
+    );
+
+
+    /* =================================================
+       SHOW MAIN MENU
+    ================================================= */
+
+    function showMenu() {
+
+        menuScreen.style.display =
+            "block";
+
+
+        detailScreens.forEach(
+            function (screen) {
+
+                screen.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+    }
+
+
+    /* =================================================
+       OPEN MENU ITEM
+    ================================================= */
+
+    menuButtons.forEach(
+        function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const screenId =
+                        button.getAttribute(
+                            "data-screen"
+                        );
+
+
+                    menuScreen.style.display =
+                        "none";
+
+
+                    detailScreens.forEach(
+                        function (screen) {
+
+                            screen.classList.remove(
+                                "active"
+                            );
+
+                        }
+                    );
+
+
+                    const selectedScreen =
+                        document.getElementById(
+                            screenId
+                        );
+
+
+                    selectedScreen.classList.add(
+                        "active"
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+    /* =================================================
+       BACK TO MENU
+    ================================================= */
+
+    backButtons.forEach(
+        function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    showMenu();
+
+                }
+            );
+
+        }
+    );
+
+
+    /* =================================================
+       CLOSE POPUP
+    ================================================= */
+
+    function closePopup() {
+
+        popupOverlay.classList.remove(
+            "active"
+        );
+
+
+        document.body.style.overflow =
+            "";
+
+
+        window.scrollTo(
+            0,
+            savedScrollPosition
+        );
+
+    }
+
+
+    popupClose.addEventListener(
+        "click",
+        closePopup
+    );
+
+
+    /* =================================================
+       CLICK OUTSIDE POPUP
+    ================================================= */
+
+    popupOverlay.addEventListener(
+        "click",
+        function (event) {
+
+            if (
+                event.target ===
+                popupOverlay
+            ) {
+
+                closePopup();
+
+            }
+
+        }
+    );
+
+
+    /* =================================================
+       ESC KEY
+    ================================================= */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                popupOverlay.classList.contains(
+                    "active"
+                )
+            ) {
+
+                closePopup();
+
+            }
+
+        }
+    );
+
+
+    /* =================================================
+       INITIAL BUTTON STATE
+    ================================================= */
+
+    updateMusicButton();
+
+</script>
+
+</body>
+
+</html>

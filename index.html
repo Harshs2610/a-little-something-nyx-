@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Something ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #fff8f5;
+    color: #543838;
+    overflow: hidden;
+}
+
+/* ==============================
+   BACKGROUND
+============================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.9), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(244,207,207,.35), transparent 35%);
+    pointer-events: none;
+}
+
+/* ==============================
+   FLOATING PETALS
+============================== */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    width: 11px;
+    height: 16px;
+    background: #e8aeb7;
+    border-radius: 100% 0 100% 0;
+    opacity: .45;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+.p1 { left: 8%; animation-duration: 13s; }
+.p2 { left: 24%; animation-duration: 17s; }
+.p3 { left: 42%; animation-duration: 11s; }
+.p4 { left: 63%; animation-duration: 15s; }
+.p5 { left: 78%; animation-duration: 19s; }
+.p6 { left: 94%; animation-duration: 12s; }
+
+@keyframes fall {
+    from {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ==============================
+   WELCOME
+============================== */
+
+.welcome {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    position: relative;
+}
+
+.content {
+    width: min(90%, 700px);
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    font-size: 15px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #a66b70;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 82px);
+    font-weight: normal;
+    color: #673f43;
+    margin-bottom: 25px;
+}
+
+.message {
+    font-size: 20px;
+    line-height: 1.9;
+    color: #76595a;
+    margin-bottom: 45px;
+}
+
+/* ==============================
+   BUTTON
+============================== */
+
+.open-button {
+    display: inline-block;
+
+    text-decoration: none;
+
+    background: #b86f78;
+    color: white;
+
+    padding: 17px 34px;
+
+    border-radius: 50px;
+
+    font-size: 18px;
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 12px 30px rgba(120,70,70,.22);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.open-button:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 38px rgba(120,70,70,.30);
+}
+
+.open-button:active {
+    transform: translateY(-1px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating petals -->
+
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="petal p5"></div>
+<div class="petal p6"></div>
+
+
+<!-- Welcome -->
+
+<main class="welcome">
+
+    <div class="content">
+
+        <div class="eyebrow">
+            Something special
+        </div>
+
+        <h1>
+            A Little Something ❤️
+        </h1>
+
+        <p class="message">
+            I made something small for you.
+            <br>
+            Take a moment, and let's begin.
+        </p>
+
+        <a
+            href="bouquet.html"
+            class="open-button"
+        >
+            🎁 Open Your Gift
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
